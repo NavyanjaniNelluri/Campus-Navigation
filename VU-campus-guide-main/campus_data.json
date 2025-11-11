@@ -1,0 +1,64 @@
+{
+  "locations": {
+    "Library": "NTR Library near Block A, open 8 AM - 8 PM.",
+    "Computer Science Department": "N-Block, 3rd Floor Onwards.",
+    "Cafeteria": "MHP (Most Happening Place) Beside N-block, open 9 AM - 7 PM.",
+    "Medical Center": "In guest House - ground floor, beside U-block, open 24/7.",
+    "Counseling Center": "N-Block, Room 101, open 10 AM - 6 PM.",
+    "Auditorium": "Convocation Hall (Just next to U-block), used for seminars and events.",
+    "Hostel": "Boys Hostel in front of N-block, near sports ground and girls hostel is near Vignan Lara.",
+    "Gym": "U-block ground floor, open 6 AM - 10 PM.",
+    "Sports Ground": "Next to Boys Hostel, used for football, cricket, and athletics.",
+    "IT Lab": "N-Block, 2nd Floor, open 9 AM - 6 PM.",
+    "Bookstore": "Beside Cafeteria, open 10 AM - 6 PM.",
+    "Bank/ATM": "Near Main Gate, open 9 AM - 5 PM.",
+    "Transport Office": "Near Main Entrance, handles shuttle and bus info."
+  },
+  "events": {
+    "TechFest": "Annual TechFest on 25th Sept at Block A Sungamum Seminar Hall, 10 AM - 6 PM.",
+    "Sports Day": "10th Oct at University Ground, 8 AM - 5 PM.",
+    "Orientation": "5th Nov at Block A Seminar Hall, 9 AM - 1 PM.",
+    "Guest Lecture": "15th Oct at Block H, 2 PM - 4 PM.",
+    "Cultural Fest": "20th Dec at Convocation Hall, 10 AM - 8 PM.",
+    "Workshop": "Monthly workshops on different skills, check notice board for dates."
+  },
+  "departments": {
+    "Computer Science": "Courses: B.Tech CSE, M.Tech CSE, PhD. Labs: AI Lab, Robotics Lab.",
+    "Mechanical Engineering": "Courses: B.Tech ME, M.Tech ME, PhD. Labs: CAD Lab, Thermodynamics Lab.",
+    "Electrical Engineering": "Courses: B.Tech EE, M.Tech EE, PhD. Labs: Circuit Lab, Power Systems Lab.",
+    "Civil Engineering": "Courses: B.Tech CE, M.Tech CE, PhD. Labs: Material Lab, Structural Lab."
+  },
+  "faculty": {
+    "Computer Science HOD": "Dr. R. Kumar, Office: N-Block, Room 305",
+    "Mathematics HOD": "Dr. S. Sharma, Office: M-Block, Room 210",
+    "Physics HOD": "Dr. A. Verma, Office: P-Block, Room 115"
+  },
+  "clubs": {
+    "Coding Club": "Organizes hackathons and coding contests, N-Block, Room 205",
+    "Music Club": "Practices in U-Block Auditorium, open to all students",
+    "Drama Club": "Performs in Convocation Hall, registration in Block D, Room 101",
+    "Sports Club": "Coordinates sports events, near Sports Ground"
+  },
+  "transport": {
+    "Shuttle Bus": "Shuttle bus runs from Main Gate to Hostels every 15 mins, 7 AM - 10 PM",
+    "Bike Parking": "Behind N-Block and near Sports Ground",
+    "Car Parking": "Near Main Gate, requires parking permit"
+  },
+  "fees_and_admissions": {
+    "Tuition Fees": "B.Tech: 1,50,000 INR per year, M.Tech: 1,80,000 INR per year",
+    "Hostel Fees": "Boys: 25,000 INR per semester, Girls: 30,000 INR per semester",
+    "Scholarships": "Merit-based and need-based scholarships available, apply through student portal",
+    "Admission Office": "Near Main Gate, open 9 AM - 5 PM"
+  },
+  "emergency_contacts": {
+    "Campus Police": "100, near Main Gate",
+    "Medical Emergency": "Medical Center, +91-9876543210",
+    "Fire Department": "+91-101, Main Gate"
+  },
+  "faqs": {
+    "How to get student ID?": "Apply online on student portal or visit Admin Office near Main Gate.",
+    "How to access Wi-Fi?": "Use student credentials to log in at campus Wi-Fi network 'UniNet'.",
+    "How to register for courses?": "Login to student portal and select courses during registration period.",
+    "Library membership?": "All enrolled students get automatic library membership with ID card."
+  }
+}

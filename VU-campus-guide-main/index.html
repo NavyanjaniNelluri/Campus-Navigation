@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VU Campus Guide AI</title>
+
+  <!-- Font Awesome for Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <!-- Professional CSS -->
+  <style>
+    /* Reset defaults */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Roboto', Arial, sans-serif;
+      background: #f5f7fa;
+      color: #333;
+      padding: 20px;
+    }
+
+    h1 {
+      text-align: center;
+      color: #1a73e8;
+      margin-bottom: 10px;
+      font-weight: 700;
+      font-size: 2.2em;
+    }
+
+    #welcome {
+      text-align: center;
+      font-size: 1.1em;
+      color: #555;
+      margin-bottom: 30px;
+    }
+
+    #chatBox {
+      border: 1px solid #ddd;
+      padding: 15px;
+      height: 400px;
+      overflow-y: auto;
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      margin-bottom: 15px;
+    }
+
+    #chatBox p {
+      margin: 8px 0;
+    }
+
+    .user-msg {
+      color: #1a73e8;
+    }
+
+    .bot-msg {
+      color: #333;
+    }
+
+    input[type=text] {
+      width: calc(70% - 10px);
+      padding: 10px;
+      margin: 5px 0;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 1em;
+      transition: border 0.3s;
+    }
+
+    input[type=text]:focus {
+      outline: none;
+      border-color: #1a73e8;
+      box-shadow: 0 0 5px rgba(26, 115, 232, 0.3);
+    }
+
+    button {
+      padding: 10px 18px;
+      margin: 5px 5px 15px 0;
+      cursor: pointer;
+      border: none;
+      border-radius: 6px;
+      font-size: 1em;
+      font-weight: 500;
+      background: #1a73e8;
+      color: #fff;
+      transition: background 0.3s, transform 0.2s;
+    }
+
+    button:hover {
+      background: #1664c1;
+      transform: translateY(-2px);
+    }
+
+    ul {
+      list-style-type: disc;
+      padding-left: 20px;
+      margin-top: 10px;
+    }
+
+    li {
+      margin: 6px 0;
+      font-size: 0.95em;
+      color: #555;
+    }
+
+    h3 {
+      color: #1a73e8;
+      margin-top: 25px;
+      margin-bottom: 10px;
+      font-weight: 600;
+      font-size: 1.3em;
+    }
+
+    /* Quick Links section */
+    #quickLinks {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-bottom: 30px;
+      justify-content: center;
+    }
+
+    .link-card {
+      background: #fff;
+      padding: 15px 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      width: 180px;
+      text-align: center;
+      transition: transform 0.2s, box-shadow 0.2s;
+      cursor: pointer;
+    }
+
+    .link-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+    }
+
+    .link-card i {
+      font-size: 2em;
+      color: #1a73e8;
+      margin-bottom: 10px;
+    }
+
+    .link-card span {
+      display: block;
+      font-weight: 500;
+      color: #333;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+      input[type=text] {
+        width: 100%;
+        margin-bottom: 10px;
+      }
+
+      button {
+        width: 100%;
+      }
+
+      #quickLinks {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .link-card {
+        width: 80%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>VU Campus Guide</h1>
+  <div id="welcome">
+    <i class="fas fa-graduation-cap"></i> Welcome to Vignan University campus! Ask me anything about facilities, events, or directions and I will guide you.
+  </div>
+
+  <!-- Quick Links -->
+  <div id="quickLinks">
+    <div class="link-card" onclick="getEvents()">
+      <i class="fas fa-calendar-alt"></i>
+      <span>Upcoming Events</span>
+    </div>
+    <div class="link-card" onclick="document.getElementById('userInput').focus()">
+      <i class="fas fa-question-circle"></i>
+      <span>Ask a Question</span>
+    </div>
+    <div class="link-card" onclick="window.scrollTo({top: document.getElementById('directions').offsetTop, behavior: 'smooth'})">
+      <i class="fas fa-map-marked-alt"></i>
+      <span>Get Directions</span>
+    </div>
+    <div class="link-card" onclick="alert('Contact Admin Office at +91-9876543210')">
+      <i class="fas fa-phone-alt"></i>
+      <span>Contact Help</span>
+    </div>
+  </div>
+
+  <div id="chatBox"></div>
+
+  <input id="userInput" type="text" placeholder="Ask something about campus..." />
+  <button onclick="sendMessage()"><i class="fas fa-paper-plane"></i> Send</button>
+  <br><br>
+
+  <h3>Get Directions</h3>
+  <input id="origin" type="text" placeholder="From..." />
+  <input id="destination" type="text" placeholder="To..." />
+  <button onclick="getDirections()"><i class="fas fa-route"></i> Get Directions</button>
+  <ul id="directions"></ul>
+
+  <h3>Upcoming Events</h3>
+  <button onclick="getEvents()"><i class="fas fa-calendar-check"></i> Show Events</button>
+  <ul id="events"></ul>
+
+  <script>
+    // Chat with AI
+    async function sendMessage() {
+      let query = document.getElementById("userInput").value;
+      if (!query) return;
+
+      document.getElementById("userInput").value = "";
+      let chatBox = document.getElementById("chatBox");
+      chatBox.innerHTML += `<p class="user-msg"><b>You:</b> ${query}</p>`;
+
+      const response = await fetch("/chat", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({ query })
+      });
+      const data = await response.json();
+
+      if (data.steps) {
+        chatBox.innerHTML += `<p class="bot-msg"><b>Bot:</b> ${data.response}</p>`;
+        data.steps.forEach(step => chatBox.innerHTML += `<li>${step}</li>`);
+      } else if (data.events) {
+        chatBox.innerHTML += `<p class="bot-msg"><b>Bot:</b> ${data.response}</p>`;
+        data.events.forEach(event => chatBox.innerHTML += `<li>${event}</li>`);
+      } else {
+        chatBox.innerHTML += `<p class="bot-msg"><b>Bot:</b> ${data.response}</p>`;
+      }
+
+      chatBox.scrollTop = chatBox.scrollHeight;
+    }
+
+    // Get Directions
+    async function getDirections() {
+      const origin = document.getElementById("origin").value;
+      const destination = document.getElementById("destination").value;
+      if (!origin || !destination) return;
+
+      const response = await fetch("/directions", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({ origin, destination })
+      });
+
+      const data = await response.json();
+      let list = document.getElementById("directions");
+      list.innerHTML = "";
+      if (data.directions) {
+        data.directions.forEach(step => {
+          let li = document.createElement("li");
+          li.innerHTML = step;
+          list.appendChild(li);
+        });
+      } else {
+        list.innerHTML = "<li>No directions found.</li>";
+      }
+    }
+
+    // Show Events
+    async function getEvents() {
+      const response = await fetch("/events");
+      const data = await response.json();
+      let list = document.getElementById("events");
+      list.innerHTML = "";
+      for (let event in data.events) {
+        let li = document.createElement("li");
+        li.innerText = `${event}: ${data.events[event]}`;
+        list.appendChild(li);
+      }
+    }
+  </script>
+
+</body>
+</html>
